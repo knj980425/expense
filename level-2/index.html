@@ -1,15 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>지출 관리 앱</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <!-- TODO: 여기에 앱 UI를 직접 작성하세요 -->
-  <!-- 필요한 요소: 지출 추가/수정 폼, 카테고리 필터, 총 합계 표시, 지출 목록 -->
-
-  <script type="module" src="js/main.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>지출 관리 앱</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- TODO: 여기에 앱 UI를 직접 작성하세요 -->
+    <!-- 필요한 요소: 지출 추가/수정 폼, 카테고리 필터, 총 합계 표시, 지출 목록 -->
+    <div id="container">
+      <div id="title">지출관리</div>
+      <form id="expense-form" action="">
+        <div class="form-row">
+          <input type="date" id="date" required />
+          <select id="category" required>
+            <option value="">전체</option>
+            <option value="식비">식비</option>
+            <option value="교통">교통</option>
+            <option value="쇼핑">쇼핑</option>
+            <option value="문화">문화</option>
+            <option value="기타">기타</option>
+          </select>
+          <input type="text" id="description" placeholder="설명" required />
+          <input
+            type="number"
+            id="amount"
+            placeholder="금액"
+            min="0"
+            required
+          />
+          <button type="submit">추가</button>
+        </div>
+      </form>
+      <div class="total-section">
+        <span>총 지출 :</span>
+        <span id="total-amount"></span>
+      </div>
+      <div id="expense-list"></div>
+    </div>
+    <script type="module" src="js/main.js"></script>
+  </body>
 </html>
